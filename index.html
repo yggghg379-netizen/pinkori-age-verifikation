@@ -1,0 +1,108 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка возраста — PINKORI</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .card {
+            background: #1e1e1e;
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            max-width: 400px;
+            width: 90%;
+        }
+        button {
+            background-color: #338bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #2573db;
+        }
+        button:disabled {
+            background-color: #555;
+            cursor: not-allowed;
+        }
+        #status {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #aaa;
+        }
+    </style>
+
+    <!-- Ваш новый тег с рабочим ключом -->
+    <script src="https://www.ageverif.com/checker.js?key=oAgAIH9t9MvS09XzPZeFmOqWPyMt9TcprGRrIMFq&nostart" async defer></script>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Подтверждение возраста</h2>
+        <p>Для продолжения работы подтвердите, что вам исполнилось 18 лет.</p>
+        <button id="verifyBtn" disabled>Загрузка...</button>
+        <div id="status">Инициализация модуля проверки...</div>
+    </div>
+
+    <script>
+        const verifyBtn = document.getElementById('verifyBtn');
+        const statusDiv = document.getElementById('status');
+
+        // Скрипт загружен и готов к работе
+        window.addEventListener('ageverif:load', (event) => {
+            if (event.detail.verified) {
+                statusDiv.textContent = 'Возраст уже подтвержден!';
+                statusDiv.style.color = '#00bc2c';
+                verifyBtn.style.display = 'none';
+            } else {
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = 'Подтвердить возраст';
+                statusDiv.textContent = 'Нажмите кнопку для прохождения проверки';
+            }
+        });
+
+        // Успешное прохождение
+        window.addEventListener('ageverif:success', (event) => {
+            statusDiv.textContent = 'Проверка успешно пройдена!';
+            statusDiv.style.color = '#00bc2c';
+            verifyBtn.style.display = 'none';
+            
+            // Здесь можно добавить перенаправление или открытие основного интерфейса:
+            // window.location.href = '/main.html';
+        });
+
+        // Обработка ошибок (например, если открыть не на pinkori-age-verifikathion.vercel.app)
+        window.addEventListener('ageverif:error', (event) => {
+            statusDiv.textContent = 'Ошибка: ' + (event.detail?.message || 'Сбой проверки');
+            statusDiv.style.color = '#ff4d4f';
+        });
+
+        // Запуск по клику (из-за параметра &nostart)
+        verifyBtn.addEventListener('click', () => {
+            if (window.ageverif) {
+                window.ageverif.start().catch(err => console.error(err));
+            }
+        });
+    </script>
+
+</body>
+</html>
